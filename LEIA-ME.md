@@ -41,7 +41,7 @@ Tudo que muda com frequência fica no começo de [js/main.js](js/main.js):
 
 ## Site no ar
 
-Endereço: **https://imghostxz.github.io/ferren-portfolio/** (GitHub Pages, repositório `imghostxz/ferren-portfolio`).
+Endereço: **https://ferren.myghostly.com/** (Cloudflare). Cópia antiga: https://imghostxz.github.io/ferren-portfolio/ (GitHub Pages). Um push atualiza só o GitHub; a Cloudflare precisa de `wrangler deploy`.
 
 Para atualizar depois de editar algo, rode nesta pasta:
 
