@@ -347,6 +347,32 @@ p { text-wrap: pretty; }
 .answer ul { margin: 0; padding-left: 20px; }
 .answer li + li { margin-top: 4px; }
 
+/* ---------- Ghostly: the profile page, shown on a phone ---------- */
+.ghostly { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: 48px 80px; }
+.ghostly h2 { max-width: 11ch; }
+.ghostly-text { margin: 18px 0 30px; max-width: 44ch; color: var(--text-2); font-size: var(--fs-lead); line-height: 1.5; }
+.ghostly-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.ghostly-stage { justify-self: center; perspective: 1200px; }
+.phone {
+  position: relative; display: block; width: clamp(224px, 22vw, 296px); padding: 9px; border-radius: 44px;
+  background: var(--black); border: 1px solid var(--line-strong); box-shadow: 0 48px 80px -36px var(--black);
+  rotate: y -14deg; transform-style: preserve-3d; transition: scale 160ms var(--ease-out);
+}
+.phone:active { scale: 0.98; }
+.phone img { width: 100%; border-radius: 35px; }
+.phone-url {
+  position: absolute; left: -20px; bottom: 56px; padding: 10px 16px; border-radius: 999px;
+  background: var(--white); color: var(--ink); font-size: 0.9375rem; white-space: nowrap; text-decoration: none;
+  box-shadow: 0 18px 30px -12px var(--black); transform: translateZ(60px);
+}
+/* The phone turns to face the reader as it scrolls into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .phone { animation: phone-turn linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes phone-turn { from { rotate: y -34deg; translate: 0 48px; } }
+
 /* ---------- final call ---------- */
 .final-card { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 104px) clamp(24px, 6vw, 88px); border-radius: var(--r-lg); background: var(--burgundy); }
 .final-card > * { position: relative; }
@@ -457,6 +483,8 @@ p { text-wrap: pretty; }
   .faq-grid .head { position: static; }
 }
 @media (max-width: 900px) {
+  .ghostly { grid-template-columns: minmax(0, 1fr); }
+  .phone { rotate: y -8deg; }
   .top { grid-template-columns: 1fr auto; }
   .nav { display: none; }
   .menu-btn { display: inline-flex; }
@@ -509,6 +537,7 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .pill, .filter, .sound, .reel-nav button, .lb-btn, .arrow, .plate, .faq summary::after { transition-property: background-color, color, border-color; }
   .pill:active, .filter:active, .sound:active, .reel-nav button:active, .lb-btn:active { transform: none; }
+  .phone:active { scale: none; }
   .plate:hover { translate: none; }
   .menu, .menu:popover-open { transform: none; }
   .faq details::details-content { transition: none; }

@@ -198,6 +198,7 @@ const CARD = 'perspective(900px) ';
 
 // ---------- hero ----------
 tilt($('.hero'), $('#stage-in'), 9);
+tilt($('.ghostly'), $('.phone'), 7);
 document.querySelectorAll('.plate').forEach((b) => b.addEventListener('click', () => openLightbox(indexOf[b.dataset.piece])));
 
 // ---------- close-up strip ----------
