@@ -253,7 +253,7 @@ ARTWORKS.forEach((a, i) => {
     h('span', { class: 'card-tag' }, a.mature ? 'Mature piece. Click to view' : label(a)));
   const card = h('figure', { class: `card${a.mature ? ' is-mature' : ''}`, 'data-cat': a.cat }, btn);
   const ratio = a.w / a.h;
-  card.style.flex = `${ratio} 1 calc(var(--row) * ${ratio})`;
+  card.style.flex = `${ratio * 100} 1 calc(var(--row) * ${ratio})`;
   btn.addEventListener('click', () => {
     if (a.mature && !revealed.has(a.id)) reveal(i); else openLightbox(i);
   });
