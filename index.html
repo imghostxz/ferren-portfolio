@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ferren Portfolio</title>
   <meta name="description" content="Ferren draws full illustrations of your characters and Roblox skins, adopts, YCH and manga style. Payment by PayPal or Robux.">
-  <meta name="theme-color" content="#140f17">
+  <meta name="theme-color" content="#210207">
   <meta property="og:title" content="Ferren Portfolio">
   <meta property="og:description" content="Illustrations, adopts, YCH and manga style. PayPal or Robux.">
   <meta property="og:type" content="website">
@@ -13,15 +15,15 @@
   <meta property="og:image" content="https://imghostxz.github.io/ferren-portfolio/art/thumb/illustration-03.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://imghostxz.github.io/ferren-portfolio/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23730c1e'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23fff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <canvas id="halftone" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
     <a class="logo" href="#top" aria-label="Ferren, back to top">Ferren</a>
@@ -31,202 +33,206 @@
       <a href="#commissions">Commissions</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="pill pill-solid pill-sm" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener">Discord <span aria-hidden="true">→</span></a>
+    <div class="top-side">
+      <button class="pill pill-line pill-sm menu-btn" type="button" popovertarget="menu">Menu</button>
+      <a class="pill pill-solid pill-sm" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener noreferrer">Discord <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+    </div>
+    <nav class="menu" id="menu" popover aria-label="Menu">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#commissions">Commissions</a>
+      <a href="#faq">FAQ</a>
+    </nav>
   </header>
 
-  <main id="top">
+  <main id="main">
     <!-- HERO -->
-    <section class="hero">
-      <p class="status"><span class="dot" aria-hidden="true"></span>Commissions through Discord</p>
-      <h1 class="headline">
-        <span class="w">Illustrations</span>
-        <span class="chip" data-chip="0" aria-hidden="true"><img alt="" src="art/detail/belts.jpg"></span>
-        <span class="w muted">Adopts</span>
-        <br class="br-wide">
-        <span class="w muted">and</span>
-        <span class="chip chip-alt" data-chip="1" aria-hidden="true"><img alt="" src="art/detail/fur.jpg"></span>
-        <span class="w">Manga style</span>
-      </h1>
-      <p class="signature hero-sign" aria-hidden="true">Ferren</p>
-      <p class="sub">Your characters and your Roblox skins, drawn as full illustrations.</p>
-      <div class="hero-cta">
-        <a class="pill pill-solid" href="#commissions">Order a piece <span aria-hidden="true">→</span></a>
-        <p class="pay">Pay with <strong>PayPal</strong> or <strong>Robux</strong></p>
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <h1>Illustrations, <br>adopts and <br>manga style</h1>
+        <p class="sub">Your characters and your Roblox skins, drawn as full illustrations.</p>
+        <div class="hero-cta">
+          <a class="pill pill-solid" href="#commissions">Order a piece <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+          <p class="pay">Commissions through Discord. <br>Pay with <strong>PayPal</strong> or <strong>Robux</strong>.</p>
+        </div>
       </div>
-
-      <div class="showcase" aria-label="Details from recent work">
-        <p class="showcase-label">Up close</p>
-        <p class="signature showcase-sign" aria-hidden="true">Ferren</p>
-        <div class="reel" id="reel"></div>
-      </div>
-    </section>
-
-    <!-- INTRO + SERVICES -->
-    <section class="intro">
-      <div class="wrap intro-grid">
-        <p class="intro-hi">Hi!</p>
-        <p class="intro-text">Ferren is a digital illustrator. Full colour illustrations of your characters and Roblox skins, original adopts, YCH, and black and white manga-style pieces with screentone.</p>
-      </div>
-      <div class="tags" aria-label="What Ferren draws">
-        <div class="tags-track">
-          <span>Full illustrations</span><span>Roblox skin art</span><span>Original characters</span><span>Adopts</span><span>YCH</span><span>Manga style</span><span>Screentone</span><span>Character design</span>
-          <span aria-hidden="true">Full illustrations</span><span aria-hidden="true">Roblox skin art</span><span aria-hidden="true">Original characters</span><span aria-hidden="true">Adopts</span><span aria-hidden="true">YCH</span><span aria-hidden="true">Manga style</span><span aria-hidden="true">Screentone</span><span aria-hidden="true">Character design</span>
+      <!-- Each button opens the piece named in data-piece (see ARTWORKS in js/main.js). -->
+      <div class="stage" id="stage" role="group" aria-label="Featured artwork">
+        <div class="stage-in" id="stage-in">
+          <button class="plate plate-left" type="button" data-piece="manga-03" aria-label="Open: black and white scene of a man and a woman in white riding through a misty forest">
+            <img src="art/thumb/manga-03-detail.jpg" srcset="art/thumb/manga-03-detail.jpg 662w, art/full/manga-03-detail.jpg 1280w" sizes="(max-width: 900px) 40vw, 20vw" width="662" height="900" alt="">
+          </button>
+          <button class="plate plate-right" type="button" data-piece="illustration-09" aria-label="Open: dark-haired man with glowing eyes, half under red water">
+            <img src="art/thumb/illustration-09.jpg" srcset="art/thumb/illustration-09.jpg 724w, art/full/illustration-09.jpg 1280w" sizes="(max-width: 900px) 40vw, 20vw" width="724" height="900" alt="">
+          </button>
+          <button class="plate plate-front" type="button" data-piece="illustration-11" aria-label="Open: grinning woman with glowing eyes and a beaded headdress, in red light">
+            <img src="art/thumb/illustration-11.jpg" srcset="art/thumb/illustration-11.jpg 714w, art/full/illustration-11.jpg 1280w" sizes="(max-width: 900px) 50vw, 28vw" width="714" height="900" alt="" fetchpriority="high">
+          </button>
+          <button class="plate plate-small" type="button" data-piece="illustration-04" aria-label="Open: man in a fur hat with a golden eagle">
+            <img src="art/thumb/illustration-04.jpg" srcset="art/thumb/illustration-04.jpg 900w, art/full/illustration-04.jpg 1280w" sizes="16vw" width="900" height="880" alt="">
+          </button>
         </div>
       </div>
     </section>
 
+    <!-- UP CLOSE -->
+    <section class="upclose" aria-labelledby="upclose-title">
+      <div class="wrap upclose-head">
+        <h2 id="upclose-title" class="h-small">Up close</h2>
+        <div class="reel-nav">
+          <button type="button" data-reel="-1" aria-label="Previous close-ups"><svg class="arrow flip" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></button>
+          <button type="button" data-reel="1" aria-label="Next close-ups"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+      <ul class="reel" id="reel"></ul>
+    </section>
+
+    <!-- INTRO + SERVICES -->
+    <section class="intro wrap">
+      <p class="intro-hi">Hi!</p>
+      <div>
+        <p class="intro-text">Ferren is a digital illustrator. Full colour illustrations <span class="chip" data-chip="0" aria-hidden="true"><img alt="" src="art/detail/belts.jpg"></span> of your characters and Roblox skins, original adopts, YCH, and black and white manga-style pieces <span class="chip chip-alt" data-chip="1" aria-hidden="true"><img alt="" src="art/detail/fur.jpg"></span> with screentone.</p>
+        <ul class="tags" aria-label="What Ferren draws">
+          <li>Full illustrations</li><li>Roblox skin art</li><li>Original characters</li><li>Adopts</li><li>YCH</li><li>Manga style</li><li>Screentone</li><li>Character design</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- DETAILS BENTO -->
-    <section class="section bento-section">
-      <div class="wrap">
-        <div class="bento" id="bento">
-          <div class="bento-sign">
-            <p class="signature" aria-hidden="true">Ferren</p>
-            <p>Deep reds, sharp light and screentone, down to the last bead and stitch.</p>
-          </div>
+    <section class="wrap" aria-label="Details">
+      <div class="bento" id="bento">
+        <div class="bento-note">
+          <p>Deep reds, sharp light and screentone, down to the last bead and stitch.</p>
         </div>
       </div>
     </section>
 
     <!-- WORK -->
-    <section id="work" class="section">
-      <div class="wrap">
-        <div class="head head-row">
-          <div>
-            <p class="kicker">Portfolio</p>
-            <h2>Recent work</h2>
-          </div>
-          <p class="signature head-sign" aria-hidden="true">Ferren</p>
+    <section id="work" class="section wrap">
+      <div class="head head-row">
+        <h2>Recent work</h2>
+        <div class="filters" role="group" aria-label="Filter by type">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="illustration" aria-pressed="false">Illustrations</button>
+          <button class="filter" type="button" data-filter="adopt" aria-pressed="false">Adopts</button>
+          <button class="filter" type="button" data-filter="ych" aria-pressed="false">YCH</button>
+          <button class="filter" type="button" data-filter="manga" aria-pressed="false">Manga style</button>
         </div>
-        <div class="filters" role="tablist" aria-label="Filter by type">
-          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter" data-filter="illustration" role="tab" aria-selected="false">Illustrations</button>
-          <button class="filter" data-filter="adopt" role="tab" aria-selected="false">Adopts</button>
-          <button class="filter" data-filter="ych" role="tab" aria-selected="false">YCH</button>
-          <button class="filter" data-filter="manga" role="tab" aria-selected="false">Manga style</button>
-        </div>
-        <p class="filter-note" id="filter-note" hidden></p>
-        <div class="gallery" id="gallery"></div>
       </div>
+      <p class="filter-note" id="filter-note" role="status"></p>
+      <div class="gallery" id="gallery"></div>
+      <noscript><p class="filter-note">The gallery needs JavaScript. You can also see the work on <a href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener noreferrer">Discord</a>.</p></noscript>
     </section>
 
     <!-- PROCESS -->
-    <section id="process" class="section">
-      <div class="wrap">
-        <div class="head">
-          <p class="kicker">The process</p>
-          <h2>Here's how it works</h2>
-        </div>
-        <ol class="steps">
-          <li class="step">
-            <span class="step-tag">Start</span>
-            <h3>Open a ticket</h3>
-            <p>Join the <a href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener">Discord</a>, go to <strong>#open-a-ticket</strong> and click <em>Open a ticket</em>. Please don't send DMs.</p>
-          </li>
-          <li class="step">
-            <span class="step-tag">Brief</span>
-            <h3>Send your references</h3>
-            <p>Your character or your Roblox skin, the type of piece, pose, mood and any deadline.</p>
-          </li>
-          <li class="step">
-            <span class="step-tag">Delivery</span>
-            <h3>Get your art</h3>
-            <p>You get a price based on complexity, pay with PayPal or Robux, and receive your piece.</p>
-          </li>
-        </ol>
+    <section id="process" class="section wrap process">
+      <div class="head">
+        <h2>Here's how it works</h2>
       </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-tag">Start</span>
+          <h3>Open a ticket</h3>
+          <p>Join the <a href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener noreferrer">Discord</a>, go to <strong>#open-a-ticket</strong> and click <em>Open a ticket</em>. Please don't send DMs.</p>
+        </li>
+        <li class="step">
+          <span class="step-tag">Brief</span>
+          <h3>Send your references</h3>
+          <p>Your character or your Roblox skin, the type of piece, pose, mood and any deadline.</p>
+        </li>
+        <li class="step">
+          <span class="step-tag">Delivery</span>
+          <h3>Get your art</h3>
+          <p>You get a price based on complexity, pay with PayPal or Robux, and receive your piece.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- COMMISSIONS (light band) -->
     <section id="commissions" class="section band-light">
-      <p class="signature band-sign" aria-hidden="true">Ferren</p>
       <div class="wrap">
-        <div class="head">
-          <p class="kicker">Commissions</p>
+        <div class="head head-row">
           <h2>Pick your piece</h2>
-          <p class="head-note">Prices depend on how complex the piece is. Ordering several artworks at once costs less per piece.</p>
-          <div class="currency" id="currency" role="group" aria-label="Currency" hidden>
-            <button type="button" class="is-active" data-cur="usd">USD</button>
-            <button type="button" data-cur="robux">Robux</button>
+          <div>
+            <p class="head-note">Prices depend on how complex the piece is. Ordering several artworks at once costs less per piece.</p>
+            <div class="currency" id="currency" role="group" aria-label="Currency" hidden>
+              <button type="button" aria-pressed="true" data-cur="usd">USD</button>
+              <button type="button" aria-pressed="false" data-cur="robux">Robux</button>
+            </div>
           </div>
         </div>
         <div class="plans" id="plans"></div>
 
         <div class="pack">
           <div>
-            <p class="kicker">Multi-art packs</p>
+            <p class="pack-label">Multi-art packs</p>
             <h3>More art, better price</h3>
             <p>Several pieces in one order get better conditions than single commissions.</p>
           </div>
           <div class="pack-side">
             <dl class="pack-prices" id="pack-prices"></dl>
-            <a class="pill pill-solid" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener">Ask for a pack <span aria-hidden="true">→</span></a>
+            <a class="pill pill-solid" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener noreferrer">Ask for a pack <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
           </div>
         </div>
 
-        <div class="payline">
-          <span>Payment</span>
-          <strong>PayPal</strong>
-          <strong>Robux</strong>
-        </div>
+        <p class="payline">Payment by <strong>PayPal</strong> or <strong>Robux</strong>. See the <a href="terms.html">terms</a>.</p>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section">
-      <div class="wrap faq-grid">
-        <div class="head">
-          <p class="kicker">FAQ</p>
-          <h2>Your questions, answered</h2>
-          <p class="head-note">Something else? Ask in a ticket on Discord.</p>
-          <a class="pill pill-line" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener">Open the Discord <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="faq" id="faq-list"></div>
+    <section id="faq" class="section wrap faq-grid">
+      <div class="head">
+        <h2>Your questions, answered</h2>
+        <p class="head-note">Something else? Ask in a ticket on Discord.</p>
+        <a class="pill pill-line" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener noreferrer">Open the Discord <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
       </div>
+      <div class="faq" id="faq-list"></div>
     </section>
 
     <!-- FINAL CTA -->
-    <section class="section final">
-      <div class="wrap">
-        <div class="final-card">
-          <p class="status status-on-red"><span class="dot" aria-hidden="true"></span>Commissions through Discord</p>
-          <h2>Let's make your art</h2>
-          <p>Commissions are handled on Discord, through a ticket in the official community.</p>
-          <a class="pill pill-white" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener">Join the Discord <span aria-hidden="true">→</span></a>
-          <p class="signature final-sign" aria-hidden="true">Ferren</p>
-        </div>
+    <section class="wrap final">
+      <div class="final-card">
+        <h2>Let's make your art</h2>
+        <p>Commissions are handled on Discord, through a ticket in the official community.</p>
+        <a class="pill pill-white" href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener noreferrer">Join the Discord <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <p class="signature foot-sign" aria-hidden="true">Ferren</p>
+      <p class="signature" aria-hidden="true">Ferren</p>
       <div class="foot-row">
-        <p class="rights"><strong>© <span id="year">2026</span> Ferren. All rights reserved.</strong></p>
-        <p>All artwork on this site belongs to Ferren. Reposting, tracing, editing or using it without permission is not allowed.</p>
+        <p class="rights"><strong>© <span id="year">2026</span> Ferren. All rights reserved.</strong> All artwork on this site belongs to Ferren. Reposting, tracing, editing or using it without permission is not allowed.</p>
+        <ul class="foot-links">
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="terms.html#privacy">Privacy</a></li>
+          <li><a href="https://discord.gg/yUHukMJtHS" target="_blank" rel="noopener noreferrer">Discord</a></li>
+        </ul>
       </div>
     </div>
   </footer>
 
   <!-- MUSIC -->
-  <button class="sound" id="sound" type="button" aria-pressed="false">
+  <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Music">
     <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="sound-label">Play music</span>
+    <span class="sound-label" aria-hidden="true">Music</span>
   </button>
 
   <!-- LIGHTBOX -->
   <dialog class="lightbox" id="lightbox" aria-label="Artwork viewer">
-    <button class="lb-close" type="button" aria-label="Close">✕</button>
-    <button class="lb-nav lb-prev" type="button" aria-label="Previous">‹</button>
-    <figure class="lb-figure">
-      <img id="lb-img" alt="" draggable="false">
-      <figcaption>
-        <span id="lb-title"></span>
-        <span class="lb-views" id="lb-views"></span>
-        <span class="lb-rights">© Ferren · All rights reserved</span>
-      </figcaption>
-    </figure>
-    <button class="lb-nav lb-next" type="button" aria-label="Next">›</button>
+    <div class="lb-bar">
+      <p class="lb-count" id="lb-count"></p>
+      <button class="lb-btn lb-close" type="button" aria-label="Close"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+    <div class="lb-stage" id="lb-stage"></div>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous piece"><svg class="arrow flip" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></button>
+    <button class="lb-btn lb-next" type="button" aria-label="Next piece"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></button>
+    <div class="lb-caption">
+      <p id="lb-title" aria-live="polite"></p>
+      <div class="lb-views" id="lb-views" role="group" aria-label="Views"></div>
+      <p class="lb-rights">© Ferren. All rights reserved.</p>
+    </div>
   </dialog>
 
   <script src="js/main.js"></script>
