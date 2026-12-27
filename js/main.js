@@ -311,6 +311,8 @@ function setView(a, viewId) {
     slide.append(btn);
   }
   stage.replaceChildren(slide);
+  // The focused button may have just been replaced: keep the focus inside the viewer.
+  if (lb.open && (!lb.contains(document.activeElement) || document.activeElement === lb)) $('.lb-close').focus();
   $('#lb-title').textContent = hidden ? 'Mature piece' : label(a);
   $('#lb-views').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === viewId)));
 }
@@ -341,8 +343,8 @@ function step(dir) {
 $('.lb-close').addEventListener('click', () => lb.close());
 $('.lb-prev').addEventListener('click', () => step(-1));
 $('.lb-next').addEventListener('click', () => step(1));
-lb.addEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+document.addEventListener('keydown', (e) => {
+  if (!lb.open || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
 });

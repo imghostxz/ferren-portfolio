@@ -222,14 +222,14 @@
   <!-- LIGHTBOX -->
   <dialog class="lightbox" id="lightbox" aria-label="Artwork viewer">
     <div class="lb-bar">
-      <p class="lb-count" id="lb-count"></p>
+      <p class="lb-count" id="lb-count" aria-live="polite"></p>
       <button class="lb-btn lb-close" type="button" aria-label="Close"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
     </div>
     <div class="lb-stage" id="lb-stage"></div>
     <button class="lb-btn lb-prev" type="button" aria-label="Previous piece"><svg class="arrow flip" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></button>
     <button class="lb-btn lb-next" type="button" aria-label="Next piece"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></button>
     <div class="lb-caption">
-      <p id="lb-title" aria-live="polite"></p>
+      <p id="lb-title"></p>
       <div class="lb-views" id="lb-views" role="group" aria-label="Views"></div>
       <p class="lb-rights">© Ferren. All rights reserved.</p>
     </div>

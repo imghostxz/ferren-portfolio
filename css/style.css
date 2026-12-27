@@ -234,7 +234,7 @@ p { text-wrap: pretty; }
   border-radius: var(--r-lg); background: var(--black);
 }
 .bento-tile img { width: 100%; height: 100%; object-fit: cover; }
-.bento-tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 20px 16px; text-align: left; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.82)); }
+.bento-tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 20px 16px; text-align: left; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0.85)); }
 .bento-note { grid-column: span 2; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-lg); background: var(--burgundy); }
 .bento-note p { position: relative; margin: 0; max-width: 22ch; font: 400 clamp(1.625rem, 1.1rem + 1.7vw, 2.5rem)/1.16 var(--display); text-wrap: balance; }
 /* screentone, the artist's dot texture */
@@ -274,7 +274,7 @@ p { text-wrap: pretty; }
 .card-btn img { width: 100%; }
 .card-tag {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 12px; text-align: left; font-size: var(--fs-small); font-weight: 600;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.8));
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.62) 45%, rgba(0, 0, 0, 0.85));
 }
 .card.is-mature img { filter: blur(26px) brightness(0.55); transform: scale(1.15); }
 .card.is-mature .card-tag { inset: 0; display: grid; place-content: center; padding: 12px; text-align: center; font-size: 1rem; background: none; }
@@ -406,6 +406,7 @@ p { text-wrap: pretty; }
   border: 1px solid var(--line-strong); background: var(--ink); font-size: 0.9375rem; font-weight: 600; color: var(--white);
   transition: background-color 160ms ease, transform 160ms var(--ease-out);
 }
+.sound:focus-visible { box-shadow: 0 0 0 9px var(--ink); }
 .sound:active { transform: scale(0.97); }
 .bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
 .bars i { width: 3px; height: 14px; border-radius: 1px; background: currentColor; transform: scaleY(0.3); transform-origin: 50% 100%; }
